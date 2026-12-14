@@ -31,6 +31,6 @@ class HomeController
 
     public function index(): void
     {
-        $this->app->redirect($this->config->baseUrl() . 'clients');
+        $this->app->redirect($this->config->baseUrl() . 'tableau-de-bord');
     }
 }

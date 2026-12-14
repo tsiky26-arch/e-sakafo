@@ -1,6 +1,6 @@
 # E-sakafo
 
-Application web de gestion pour une gargote, construite avec [FlightPHP](https://docs.flightphp.com), PHP et SQLite.
+Application web de gestion pour une gargote, construite avec [FlightPHP](https://docs.flightphp.com), PHP et SQLite (migrations MySQL fournies).
 
 ## Pré-requis et démarrage
 
@@ -17,7 +17,7 @@ php runway migrate
 composer start
 ```
 
-Ouvrir `http://localhost:8000/inscription`, créer un compte puis se connecter. Les migrations créent les tables nécessaires et quelques clients de démonstration. Pour ajouter les plats et commandes de démonstration, exécuter une fois `sqlite3 database.sqlite < database/seed.sql`.
+Ouvrir `http://localhost:8000/inscription`, créer un compte puis se connecter. Les migrations créent les tables et quelques clients de démonstration. Pour ajouter les produits et commandes de démonstration, exécuter `sqlite3 database.sqlite < database/seed.sql` depuis la racine du projet. Ce jeu de données ne crée pas de compte ni de mot de passe de démonstration.
 
 ### Créer le premier administrateur
 
@@ -27,17 +27,21 @@ L’inscription publique ne permet pas de choisir un rôle privilégié. Après 
 php -r '$db = new PDO("sqlite:database.sqlite"); $email = strtolower(trim(readline("E-mail du compte inscrit à promouvoir : "))); $stmt = $db->prepare("UPDATE users SET role = ? WHERE email = ?"); $stmt->execute(["administrateur", $email]); if ($stmt->rowCount() !== 1) { fwrite(STDERR, "Aucun compte modifié.\n"); exit(1); } echo "Administrateur configuré.\n";'
 ```
 
-Le compte promu pourra ensuite attribuer les rôles Utilisateur, Gestionnaire ou Administrateur depuis **Comptes**. Ne pas exposer l’accès au terminal ou à la base de production.
+Le compte promu pourra ensuite attribuer les rôles Utilisateur, Gestionnaire ou Administrateur depuis **Comptes**. Ne pas exposer l’accès au terminal ou à la base de production. Les routes de gestion et d’administration sont contrôlées côté serveur.
 
 ## Périmètre livré
 
 - Inscription, connexion et déconnexion avec session régénérée ; mots de passe hachés et limitation temporaire des tentatives de connexion.
-- Autorisation vérifiée côté serveur : l’Utilisateur gère les fiches, le Gestionnaire peut aussi les archiver, l’Administrateur gère les rôles. Le Visiteur accède uniquement à l’inscription et à la connexion.
-- Liste paginée côté serveur, détail avec page 404, validation serveur, messages d’état et archivage logique des clients.
-- Jeton CSRF sur les formulaires qui modifient les données ; formulaire avec conservation de la saisie après erreur.
-- Maquettes dans [`docs/maquettes/maquette-esakafo.svg`](docs/maquettes/maquette-esakafo.svg), modèle de données dans [`docs/modele-donnees.svg`](docs/modele-donnees.svg), recherches et limites dans [`docs/note-recherche.md`](docs/note-recherche.md).
+- **Utilisateurs :** inscription, connexion, déconnexion, mots de passe hachés, limitation temporaire des tentatives, profil et changement du mot de passe avec vérification de l’ancien.
+- **Clients :** liste filtrable et paginée côté serveur, détail, création, modification et archivage logique ; une commande conserve son client.
+- **Produits :** catégories, détail, recherche, tri, filtre, prix entier en ariary, stock et disponibilité ; écriture réservée aux Gestionnaires et Administrateurs.
+- **Commandes :** création et modification de brouillons avec plusieurs lignes, recherche, tri, filtres de statut/date/catégorie, droits par propriétaire, validation et livraison par rôle, réservation de stock à la validation, annulation et archivage.
+- **Historique :** le prix unitaire est copié dans chaque ligne ; les totaux sont recalculés côté serveur. Les clients, produits et commandes sont archivés par défaut. La purge définitive est réservée à l’Administrateur, protégée par les clés étrangères et précédée d’une confirmation.
+- **Tableau de bord :** indicateurs du jour, période choisie jusqu’à 31 jours et graphique quotidien des commandes livrées.
+- **Protection :** jetons CSRF, validation serveur et conservation de saisie, états vides, erreurs près des champs, messages accessibles et retour visuel à l’envoi.
+- **Documentation visuelle :** [`docs/charte-graphique.md`](docs/charte-graphique.md), [`docs/maquettes/maquette-niveau-2.svg`](docs/maquettes/maquette-niveau-2.svg), [`docs/modele-donnees-niveau-2.svg`](docs/modele-donnees-niveau-2.svg) et [`docs/note-recherche.md`](docs/note-recherche.md).
 
-Les produits, commandes, filtres, tableau de bord, profil et réinitialisation de mot de passe restent à réaliser dans les niveaux suivants.
+La réinitialisation du mot de passe par e-mail, la vérification d’adresse e-mail et l’essai du parcours par une personne extérieure ne sont pas inclus ou restent à confirmer. Les migrations MySQL sont présentes mais le parcours MySQL n’a pas encore été testé.
 
 ## Vérifications
 

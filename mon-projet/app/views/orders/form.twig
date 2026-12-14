@@ -1,0 +1,60 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ title }} · Commandes · E-sakafo{% endblock %}
+
+{% block body %}
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}commandes?{{ filters_query }}">Commandes</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ title }}</span></nav>
+<section class="form-layout">
+    <div><p class="eyebrow">Ventes</p><h1>{{ title }}</h1><p class="muted">Les prix sont copiés à la création et le total est recalculé par le serveur.</p></div>
+    <div class="panel">
+        {% if errors %}
+            <div class="notice notice-error" role="alert"><p>Corrigez les informations signalées.</p><ul class="error-list">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        {% if clients is empty or products is empty %}
+            <div class="empty-state"><h2>Commande indisponible</h2><p>Ajoutez au moins un client actif et un produit disponible avant de prendre une commande.</p></div>
+        {% else %}
+            <form action="{{ editing ? base_url ~ 'commandes/' ~ form.id ~ '/modifier?' ~ filters_query : base_url ~ 'commandes' }}" method="post" data-loading>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label for="client_id">Client <span aria-hidden="true">*</span></label>
+                <select id="client_id" name="client_id" required aria-invalid="{{ errors.client_id is defined ? 'true' : 'false' }}" aria-describedby="{{ errors.client_id is defined ? 'client-error' : '' }}">
+                    <option value="">Choisir un client</option>
+                    {% for client in clients %}<option value="{{ client.id }}" {{ form.client_id == client.id ? 'selected' : '' }}>{{ client.nom }}</option>{% endfor %}
+                </select>
+                {% if errors.client_id is defined %}<p class="field-error" id="client-error">{{ errors.client_id }}</p>{% endif %}
+                <label for="mode_conso">Mode de consommation</label>
+                <select id="mode_conso" name="mode_conso" required aria-invalid="{{ errors.mode_conso is defined ? 'true' : 'false' }}">
+                    <option value="sur_place" {{ form.mode_conso == 'sur_place' ? 'selected' : '' }}>Sur place</option>
+                    <option value="a_emporter" {{ form.mode_conso == 'a_emporter' ? 'selected' : '' }}>À emporter</option>
+                    <option value="livraison" {{ form.mode_conso == 'livraison' ? 'selected' : '' }}>Livraison</option>
+                </select>
+                {% if errors.mode_conso is defined %}<p class="field-error">{{ errors.mode_conso }}</p>{% endif %}
+                <fieldset class="line-items">
+                    <legend>Produits commandés <span aria-hidden="true">*</span></legend>
+                    {% if errors.items is defined %}<p class="field-error" role="alert">{{ errors.items }}</p>{% endif %}
+                    {% for line in form.items %}
+                        <div class="order-line">
+                            <div>
+                                <label for="product-{{ loop.index }}">Produit {{ loop.index }}</label>
+                                <select id="product-{{ loop.index }}" name="product_id[]">
+                                    <option value="">Choisir un produit</option>
+                                    {% for product in products %}
+                                        <option value="{{ product.id }}" {{ line.product_id == product.id ? 'selected' : '' }}>
+                                            {{ product.nom }} · {{ product.prix|number_format(0, ',', ' ') }} Ar · stock {{ product.stock }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div><label for="quantity-{{ loop.index }}">Quantité</label><input id="quantity-{{ loop.index }}" name="quantity[]" type="number" min="1" max="999" step="1" value="{{ line.quantity }}"></div>
+                        </div>
+                    {% endfor %}
+                    <p class="field-help">Une à 30 lignes. Le stock est vérifié lors de la validation de la commande.</p>
+                </fieldset>
+                <div class="action-row form-actions">
+                    <a class="button button-secondary" href="{{ editing ? base_url ~ 'commandes/' ~ form.id ~ '?' ~ filters_query : base_url ~ 'commandes' }}">Annuler</a>
+                    <button class="button button-primary" type="submit" data-loading-label="Enregistrement…">{{ editing ? 'Enregistrer le brouillon' : 'Créer le brouillon' }}</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

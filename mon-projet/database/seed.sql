@@ -7,12 +7,12 @@ INSERT OR IGNORE INTO clients (nom, telephone, adresse, notes, actif) VALUES
 ('Rasoa Toky', '038 11 223 34', 'Ambohijatovo', 'Client régulier formule déjeuner', 1),
 ('Randria Fetra', '034 55 667 78', 'Tsaralalàna', 'Ancien client inactif', 0);
 
-INSERT OR IGNORE INTO plats (nom, categorie, prix, disponible) VALUES
-('Vary amin''anana + hena kisoa', 'plat', 4500, 1),
-('Akoho sy voanio', 'plat', 6000, 1),
-('Hen''omby ritra', 'plat', 5500, 1),
-('Vary fotsy', 'accompagnement', 1000, 1),
-('Ranovola / Jus local', 'boisson', 1500, 1);
+INSERT OR IGNORE INTO plats (nom, categorie, categorie_id, prix, stock, disponible) VALUES
+('Vary amin''anana + hena kisoa', 'plat', (SELECT id FROM categories WHERE code = 'plat'), 4500, 20, 1),
+('Akoho sy voanio', 'plat', (SELECT id FROM categories WHERE code = 'plat'), 6000, 15, 1),
+('Hen''omby ritra', 'plat', (SELECT id FROM categories WHERE code = 'plat'), 5500, 12, 1),
+('Vary fotsy', 'accompagnement', (SELECT id FROM categories WHERE code = 'accompagnement'), 1000, 40, 1),
+('Ranovola / Jus local', 'boisson', (SELECT id FROM categories WHERE code = 'boisson'), 1500, 30, 1);
 
 INSERT INTO commandes (client_id, statut, mode_conso, total)
 SELECT id, 'payee', 'sur_place', 6000

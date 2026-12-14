@@ -1,0 +1,50 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Mon profil · E-sakafo{% endblock %}
+
+{% block body %}
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}tableau-de-bord">Tableau de bord</a> <span aria-hidden="true">/</span> <span aria-current="page">Mon profil</span></nav>
+<section class="page-heading"><div><p class="eyebrow">Compte</p><h1>Mon profil</h1><p class="muted">Votre rôle est géré par l’administration et ne peut pas être modifié ici.</p></div></section>
+<section class="profile-grid">
+    <div class="panel">
+        <h2>Informations personnelles</h2>
+        {% if profile_errors %}
+            <div class="notice notice-error" role="alert"><p>Corrigez les informations signalées.</p><ul class="error-list">{% for error in profile_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        <form action="{{ base_url }}profil" method="post" data-loading>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+            <input id="nom" name="nom" type="text" required minlength="2" maxlength="100" value="{{ profile.nom }}" aria-invalid="{{ profile_errors.nom is defined ? 'true' : 'false' }}">
+            {% if profile_errors.nom is defined %}<p class="field-error">{{ profile_errors.nom }}</p>{% endif %}
+            <label for="email">Adresse e-mail <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required maxlength="254" value="{{ profile.email }}" aria-invalid="{{ profile_errors.email is defined ? 'true' : 'false' }}">
+            {% if profile_errors.email is defined %}<p class="field-error">{{ profile_errors.email }}</p>{% endif %}
+            <label for="current_password">Mot de passe actuel <span aria-hidden="true">*</span></label>
+            <input id="current_password" name="current_password" type="password" required autocomplete="current-password" aria-invalid="{{ profile_errors.current_password is defined or profile_errors.profile is defined ? 'true' : 'false' }}">
+            {% if profile_errors.current_password is defined %}<p class="field-error">{{ profile_errors.current_password }}</p>{% endif %}
+            {% if profile_errors.profile is defined %}<p class="field-error">{{ profile_errors.profile }}</p>{% endif %}
+            <button class="button button-primary button-wide" type="submit" data-loading-label="Mise à jour…">Mettre à jour mon profil</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h2>Changer le mot de passe</h2>
+        {% if password_errors %}
+            <div class="notice notice-error" role="alert"><p>Vérifiez les champs signalés.</p><ul class="error-list">{% for error in password_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        <form action="{{ base_url }}profil/mot-de-passe" method="post" data-loading>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="password-current">Mot de passe actuel <span aria-hidden="true">*</span></label>
+            <input id="password-current" name="current_password" type="password" required autocomplete="current-password" aria-invalid="{{ password_errors.current_password is defined or password_errors.password is defined ? 'true' : 'false' }}">
+            {% if password_errors.current_password is defined %}<p class="field-error">{{ password_errors.current_password }}</p>{% endif %}
+            {% if password_errors.password is defined %}<p class="field-error">{{ password_errors.password }}</p>{% endif %}
+            <label for="new_password">Nouveau mot de passe <span aria-hidden="true">*</span></label>
+            <input id="new_password" name="new_password" type="password" required minlength="15" maxlength="64" autocomplete="new-password" aria-invalid="{{ password_errors.new_password is defined ? 'true' : 'false' }}">
+            {% if password_errors.new_password is defined %}<p class="field-error">{{ password_errors.new_password }}</p>{% endif %}
+            <label for="password_confirmation">Confirmer le nouveau mot de passe <span aria-hidden="true">*</span></label>
+            <input id="password_confirmation" name="password_confirmation" type="password" required minlength="15" maxlength="64" autocomplete="new-password" aria-invalid="{{ password_errors.password_confirmation is defined ? 'true' : 'false' }}">
+            {% if password_errors.password_confirmation is defined %}<p class="field-error">{{ password_errors.password_confirmation }}</p>{% endif %}
+            <button class="button button-primary button-wide" type="submit" data-loading-label="Modification…">Changer le mot de passe</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

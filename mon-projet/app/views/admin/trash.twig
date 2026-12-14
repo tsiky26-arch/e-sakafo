@@ -1,0 +1,34 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Corbeille · E-sakafo{% endblock %}
+
+{% block body %}
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}admin/utilisateurs">Administration</a> <span aria-hidden="true">/</span> <span aria-current="page">Corbeille</span></nav>
+<section class="page-heading"><div><p class="eyebrow">Administration</p><h1>Corbeille</h1><p class="muted">La suppression définitive est irréversible. Les données liées sont protégées.</p></div></section>
+{% for kind, items in {'clients': clients, 'produits': products, 'commandes': orders} %}
+    <section class="panel trash-section">
+        <h2>{{ kind|capitalize }} archivés</h2>
+        {% if items is empty %}
+            <p class="muted">Aucun élément archivé.</p>
+        {% else %}
+            <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Élément</th><th scope="col">Archivé le</th><th scope="col">Action</th></tr></thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <th scope="row">{% if kind == 'commandes' %}Commande #{{ item.id }} · {{ item.client_nom }}{% else %}{{ item.nom }}{% endif %}</th>
+                            <td>{{ item.deleted_at }}</td>
+                            <td>
+                                <form action="{{ base_url }}admin/corbeille/{{ kind }}/{{ item.id }}/supprimer" method="post" data-loading data-confirm-message="Supprimer définitivement cet élément ? Cette action est irréversible et peut être bloquée si des données y font référence.">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button class="button button-danger button-small" type="submit" data-loading-label="Suppression…">Supprimer définitivement</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table></div>
+        {% endif %}
+    </section>
+{% endfor %}
+{% endblock %}

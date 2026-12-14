@@ -3,14 +3,14 @@
 {% block title %}{{ client.nom }} · Clients · E-sakafo{% endblock %}
 
 {% block body %}
-<p class="breadcrumb"><a href="{{ base_url }}clients">← Retour à la liste</a></p>
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}clients?{{ filters_query }}">Clients</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ client.nom }}</span></nav>
 <section class="page-heading">
     <div>
         <p class="eyebrow">Fiche client #{{ client.id }}</p>
         <h1>{{ client.nom }}</h1>
     </div>
     <div class="action-row">
-        <a class="button button-secondary" href="{{ base_url }}clients/{{ client.id }}/modifier">Modifier</a>
+        <a class="button button-secondary" href="{{ base_url }}clients/{{ client.id }}/modifier?{{ filters_query }}">Modifier</a>
         {% if auth_user.role in ['gestionnaire', 'administrateur'] %}
             <form action="{{ base_url }}clients/{{ client.id }}/supprimer" method="post"
                   data-loading data-confirm-message="Archiver cette fiche client ? Elle restera conservée dans la base.">

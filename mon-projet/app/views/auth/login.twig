@@ -7,7 +7,7 @@
     <div class="auth-intro">
         <p class="eyebrow">Bienvenue à la gargote</p>
         <h1>Une gestion simple, un service plus fluide.</h1>
-        <p>Connectez-vous pour retrouver les fiches clients et les informations utiles au comptoir.</p>
+        <p>Connectez-vous pour suivre les clients, les produits et les commandes du comptoir.</p>
     </div>
     <div class="panel auth-panel">
         <h2>Connexion</h2>
@@ -23,9 +23,9 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <label for="email">Adresse e-mail</label>
             <input id="email" name="email" type="email" autocomplete="email" required maxlength="254"
-                   value="{{ form.email }}" autofocus>
+                   value="{{ form.email }}" autofocus aria-invalid="{{ errors.credentials is defined ? 'true' : 'false' }}">
             <label for="password">Mot de passe</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <input id="password" name="password" type="password" autocomplete="current-password" required aria-invalid="{{ errors.credentials is defined ? 'true' : 'false' }}">
             <button class="button button-primary button-wide" type="submit"
                     data-loading-label="Connexion en cours…">Se connecter</button>
         </form>

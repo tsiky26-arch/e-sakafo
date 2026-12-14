@@ -75,7 +75,7 @@ final class AuthController
             $this->app->response()->status(422);
             $this->app->render('auth/login', [
                 'title' => 'Connexion',
-                'errors' => ['Adresse e-mail ou mot de passe incorrect.'],
+                'errors' => ['credentials' => 'Adresse e-mail ou mot de passe incorrect.'],
                 'form' => ['email' => $email],
                 'flash' => null,
             ]);
@@ -84,7 +84,7 @@ final class AuthController
 
         $this->csrf->rotate();
         $this->auth->setFlash('success', 'Connexion réussie.');
-        $this->app->redirect($this->config->baseUrl() . 'clients');
+        $this->app->redirect($this->config->baseUrl() . 'tableau-de-bord');
     }
 
     public function showRegister(): void
@@ -122,16 +122,16 @@ final class AuthController
         $errors = [];
 
         if (strlen($form['nom']) < 2 || strlen($form['nom']) > 100) {
-            $errors[] = 'Le nom doit contenir entre 2 et 100 caractères.';
+            $errors['nom'] = 'Le nom doit contenir entre 2 et 100 caractères.';
         }
         if (strlen($form['email']) > 254 || !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'Saisissez une adresse e-mail valide.';
+            $errors['email'] = 'Saisissez une adresse e-mail valide.';
         } elseif ($this->auth->emailExists($form['email'])) {
-            $errors[] = 'Cette adresse e-mail est déjà utilisée.';
+            $errors['email'] = 'Cette adresse e-mail est déjà utilisée.';
         }
         if ($passwordLength === null || $passwordLength < 15 || $passwordLength > 64
             || strlen($password) > 72) {
-            $errors[] = 'Le mot de passe doit contenir entre 15 et 64 caractères et 72 octets maximum.';
+            $errors['password'] = 'Le mot de passe doit contenir entre 15 et 64 caractères et 72 octets maximum.';
         }
 
         if ($errors !== []) {
@@ -149,7 +149,7 @@ final class AuthController
             $this->app->response()->status(422);
             $this->app->render('auth/register', [
                 'title' => 'Créer un compte',
-                'errors' => ['Cette adresse e-mail est déjà utilisée.'],
+                'errors' => ['email' => 'Cette adresse e-mail est déjà utilisée.'],
                 'form' => $form,
                 'flash' => null,
             ]);

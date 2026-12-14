@@ -1,0 +1,27 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ product.nom }} · Produits · E-sakafo{% endblock %}
+
+{% block body %}
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}produits?{{ filters_query }}">Produits</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ product.nom }}</span></nav>
+<section class="page-heading">
+    <div><p class="eyebrow">{{ product.categorie_nom }} · Produit #{{ product.id }}</p><h1>{{ product.nom }}</h1></div>
+    {% if auth_user.role in ['gestionnaire', 'administrateur'] %}
+        <div class="action-row">
+            <a class="button button-secondary" href="{{ base_url }}produits/{{ product.id }}/modifier?{{ filters_query }}">Modifier</a>
+            <form action="{{ base_url }}produits/{{ product.id }}/supprimer" method="post" data-loading data-confirm-message="Archiver ce produit ? Les anciennes lignes de commande seront conservées.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="button button-danger" type="submit" data-loading-label="Archivage…">Archiver</button>
+            </form>
+        </div>
+    {% endif %}
+</section>
+<section class="panel detail-panel">
+    <dl class="detail-grid">
+        <div><dt>Catégorie</dt><dd>{{ product.categorie_nom }}</dd></div>
+        <div><dt>Prix</dt><dd>{{ product.prix|number_format(0, ',', ' ') }} Ar</dd></div>
+        <div><dt>Stock</dt><dd>{{ product.stock }} unité{{ product.stock == 1 ? '' : 's' }}</dd></div>
+        <div><dt>Disponibilité</dt><dd>{{ product.disponible ? 'Disponible à la vente' : 'Indisponible à la vente' }}</dd></div>
+    </dl>
+</section>
+{% endblock %}

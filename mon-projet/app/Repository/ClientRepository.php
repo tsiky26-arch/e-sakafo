@@ -20,23 +20,39 @@ final class ClientRepository
     }
 
     /**
-     * @return array{clients:array<int,array<string,mixed>>,total:int,page:int,pages:int}
+     * @param array<string,string> $filters
+     * @return array{clients:array<int,array<string,mixed>>,total:int,page:int,pages:int,search:string,sort:string,direction:string}
      */
-    public function paginateActive(int $page): array
+    public function paginateActive(int $page, array $filters = []): array
     {
+        $search = trim(substr($filters['search'] ?? '', 0, 100));
+        $sort = in_array($filters['sort'] ?? '', ['name', 'created'], true)
+            ? $filters['sort']
+            : 'name';
+        $direction = strtolower($filters['direction'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $where = 'deleted_at IS NULL AND actif = 1';
+        $params = [];
+        if ($search !== '') {
+            $where .= ' AND (nom LIKE ? OR telephone LIKE ? OR adresse LIKE ?)';
+            $term = '%' . $search . '%';
+            $params = [$term, $term, $term];
+        }
+
         $total = (int) $this->db->runQuery(
-            'SELECT COUNT(*) FROM clients WHERE actif = 1'
+            'SELECT COUNT(*) FROM clients WHERE ' . $where,
+            $params
         )->fetchColumn();
         $pages = max(1, (int) ceil($total / self::PAGE_SIZE));
         $page = min(max(1, $page), $pages);
         $offset = ($page - 1) * self::PAGE_SIZE;
+        $orderBy = $sort === 'created' ? 'cree_le' : 'LOWER(nom)';
         $rows = $this->db->runQuery(
             'SELECT id, nom, telephone, adresse, notes, cree_le
              FROM clients
-             WHERE actif = 1
-             ORDER BY nom COLLATE NOCASE, id
+             WHERE ' . $where . '
+             ORDER BY ' . $orderBy . ' ' . $direction . ', id
              LIMIT ? OFFSET ?',
-            [self::PAGE_SIZE, $offset]
+            array_merge($params, [self::PAGE_SIZE, $offset])
         )->fetchAll(PDO::FETCH_ASSOC);
 
         $clients = [];
@@ -51,6 +67,9 @@ final class ClientRepository
             'total' => $total,
             'page' => $page,
             'pages' => $pages,
+            'search' => $search,
+            'sort' => $sort,
+            'direction' => strtolower($direction),
         ];
     }
 
@@ -62,11 +81,28 @@ final class ClientRepository
         $client = $this->db->runQuery(
             'SELECT id, nom, telephone, adresse, notes, cree_le
              FROM clients
-             WHERE id = ? AND actif = 1',
+             WHERE id = ? AND actif = 1 AND deleted_at IS NULL',
             [$id]
         )->fetch(PDO::FETCH_ASSOC);
 
         return is_array($client) ? $client : null;
+    }
+
+    /** @return array<int,array{id:int,nom:string}> */
+    public function activeOptions(): array
+    {
+        $rows = $this->db->runQuery(
+            'SELECT id, nom FROM clients
+             WHERE actif = 1 AND deleted_at IS NULL
+             ORDER BY LOWER(nom)'
+        )->fetchAll(PDO::FETCH_ASSOC);
+        $clients = [];
+        foreach (is_array($rows) ? $rows : [] as $row) {
+            if (is_array($row)) {
+                $clients[] = ['id' => (int) $row['id'], 'nom' => (string) $row['nom']];
+            }
+        }
+        return $clients;
     }
 
     public function phoneExists(string $phone, ?int $exceptId = null): bool
@@ -100,7 +136,7 @@ final class ClientRepository
     public function update(int $id, array $data): void
     {
         $this->db->runQuery(
-            'UPDATE clients SET nom = ?, telephone = ?, adresse = ?, notes = ? WHERE id = ? AND actif = 1',
+            'UPDATE clients SET nom = ?, telephone = ?, adresse = ?, notes = ? WHERE id = ? AND actif = 1 AND deleted_at IS NULL',
             [$data['nom'], $data['telephone'], $data['adresse'], $data['notes'], $id]
         );
     }
@@ -108,8 +144,9 @@ final class ClientRepository
     public function softDelete(int $id): bool
     {
         $statement = $this->db->runQuery(
-            'UPDATE clients SET actif = 0 WHERE id = ? AND actif = 1',
-            [$id]
+            "UPDATE clients SET actif = 0, deleted_at = ?
+             WHERE id = ? AND actif = 1 AND deleted_at IS NULL",
+            [date('Y-m-d H:i:s'), $id]
         );
 
         return $statement->rowCount() === 1;

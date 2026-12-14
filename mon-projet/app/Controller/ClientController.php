@@ -52,11 +52,21 @@ final class ClientController
             FILTER_VALIDATE_INT
         );
         $page = $requestedPage === false ? 1 : (int) $requestedPage;
-        $result = $this->clients->paginateActive($page);
+        $query = $this->app->request()->query;
+        $result = $this->clients->paginateActive($page, [
+            'search' => $this->stringValue($query->search ?? null),
+            'sort' => $this->stringValue($query->sort ?? null),
+            'direction' => $this->stringValue($query->direction ?? null),
+        ]);
         $this->app->render('clients/index', array_merge($result, [
             'title' => 'Clients',
             'auth_user' => $this->auth->currentUser(),
             'flash' => $this->auth->consumeFlash(),
+            'filters_query' => http_build_query([
+                'search' => $result['search'],
+                'sort' => $result['sort'],
+                'direction' => $result['direction'],
+            ]),
         ]));
     }
 
@@ -75,6 +85,7 @@ final class ClientController
             'title' => (string) $client['nom'],
             'client' => $client,
             'auth_user' => $this->auth->currentUser(),
+            'filters_query' => $this->currentFiltersQuery(),
             'flash' => $this->auth->consumeFlash(),
         ]);
     }
@@ -93,7 +104,7 @@ final class ClientController
         $form = $this->submittedForm();
         $errors = $this->validate($form);
         if ($form['telephone'] !== null && $this->clients->phoneExists($form['telephone'])) {
-            $errors[] = 'Ce numéro de téléphone est déjà associé à un client.';
+            $errors['telephone'] = 'Ce numéro de téléphone est déjà associé à un client.';
         }
 
         if ($errors !== []) {
@@ -147,7 +158,7 @@ final class ClientController
         $errors = $this->validate($form);
         if ($form['telephone'] !== null
             && $this->clients->phoneExists($form['telephone'], $clientId)) {
-            $errors[] = 'Ce numéro de téléphone est déjà associé à un client.';
+            $errors['telephone'] = 'Ce numéro de téléphone est déjà associé à un client.';
         }
 
         if ($errors !== []) {
@@ -158,7 +169,7 @@ final class ClientController
 
         $this->clients->update($clientId, $form);
         $this->auth->setFlash('success', 'Les informations du client ont été mises à jour.');
-        $this->app->redirect($this->config->baseUrl() . 'clients/' . $clientId);
+        $this->app->redirect($this->config->baseUrl() . 'clients/' . $clientId . $this->querySuffix());
     }
 
     /**
@@ -181,7 +192,7 @@ final class ClientController
 
     /**
      * @param array<string,mixed> $form
-     * @param array<int,string> $errors
+     * @param array<string,string> $errors
      */
     private function renderForm(string $title, array $form, array $errors): void
     {
@@ -190,6 +201,7 @@ final class ClientController
             'form' => $form,
             'errors' => $errors,
             'editing' => isset($form['id']),
+            'filters_query' => $this->currentFiltersQuery(),
             'auth_user' => $this->auth->currentUser(),
             'flash' => $this->auth->consumeFlash(),
         ]);
@@ -215,22 +227,22 @@ final class ClientController
 
     /**
      * @param array<string,mixed> $form
-     * @return array<int,string>
+     * @return array<string,string>
      */
     private function validate(array $form): array
     {
         $errors = [];
         if (strlen((string) $form['nom']) < 2 || strlen((string) $form['nom']) > 120) {
-            $errors[] = 'Le nom doit contenir entre 2 et 120 caractères.';
+            $errors['nom'] = 'Le nom doit contenir entre 2 et 120 caractères.';
         }
         if ($form['telephone'] !== null && strlen((string) $form['telephone']) > 30) {
-            $errors[] = 'Le numéro de téléphone ne peut pas dépasser 30 caractères.';
+            $errors['telephone'] = 'Le numéro de téléphone ne peut pas dépasser 30 caractères.';
         }
         if ($form['adresse'] !== null && strlen((string) $form['adresse']) > 255) {
-            $errors[] = 'L’adresse ne peut pas dépasser 255 caractères.';
+            $errors['adresse'] = 'L’adresse ne peut pas dépasser 255 caractères.';
         }
         if ($form['notes'] !== null && strlen((string) $form['notes']) > 2000) {
-            $errors[] = 'Les notes ne peuvent pas dépasser 2 000 caractères.';
+            $errors['notes'] = 'Les notes ne peuvent pas dépasser 2 000 caractères.';
         }
 
         return $errors;
@@ -271,5 +283,21 @@ final class ClientController
     private function stringValue($value): string
     {
         return is_string($value) ? $value : '';
+    }
+
+    private function currentFiltersQuery(): string
+    {
+        $query = $this->app->request()->query;
+        return http_build_query([
+            'search' => $this->stringValue($query->search ?? null),
+            'sort' => $this->stringValue($query->sort ?? null),
+            'direction' => $this->stringValue($query->direction ?? null),
+        ]);
+    }
+
+    private function querySuffix(): string
+    {
+        $query = $this->currentFiltersQuery();
+        return $query === '' ? '' : '?' . $query;
     }
 }

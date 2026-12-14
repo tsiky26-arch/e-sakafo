@@ -136,6 +136,25 @@ class AuthServiceTest extends TestCase
         )->fetchColumn());
     }
 
+    public function testProfileUpdatesRequireCurrentPasswordAndCannotChangeRole(): void
+    {
+        $auth = new AuthService($this->db, $this->session);
+        $auth->register('Mialy Andria', 'mialy@example.test', 'une phrase secrète longue');
+        $this->db->runQuery('UPDATE users SET role = ? WHERE id = 1', [AuthService::ROLE_MANAGER]);
+
+        self::assertFalse($auth->passwordMatches(1, 'incorrect'));
+        $auth->updateProfile(1, 'Mialy R.', 'mialy-new@example.test', 'une phrase secrète longue');
+        $account = $this->db->runQuery(
+            'SELECT nom, email, role FROM users WHERE id = 1'
+        )->fetch(\PDO::FETCH_ASSOC);
+        self::assertSame('Mialy R.', $account['nom']);
+        self::assertSame('mialy-new@example.test', $account['email']);
+        self::assertSame(AuthService::ROLE_MANAGER, $account['role']);
+
+        $auth->changePassword(1, 'une phrase secrète longue', 'un nouveau secret solide');
+        self::assertTrue($auth->passwordMatches(1, 'un nouveau secret solide'));
+    }
+
     public function testCsrfTokensAreRandomAndRejectMismatches(): void
     {
         $csrf = new CsrfService($this->session);

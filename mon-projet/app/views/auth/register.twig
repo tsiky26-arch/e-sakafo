@@ -22,14 +22,18 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <label for="nom">Nom complet</label>
             <input id="nom" name="nom" type="text" autocomplete="name" required minlength="2" maxlength="100"
-                   value="{{ form.nom }}" autofocus>
+                   value="{{ form.nom }}" autofocus aria-invalid="{{ errors.nom is defined ? 'true' : 'false' }}">
+            {% if errors.nom is defined %}<p class="field-error">{{ errors.nom }}</p>{% endif %}
             <label for="email">Adresse e-mail</label>
             <input id="email" name="email" type="email" autocomplete="email" required maxlength="254"
-                   value="{{ form.email }}">
+                   value="{{ form.email }}" aria-invalid="{{ errors.email is defined ? 'true' : 'false' }}">
+            {% if errors.email is defined %}<p class="field-error">{{ errors.email }}</p>{% endif %}
             <label for="password">Mot de passe</label>
             <input id="password" name="password" type="password" autocomplete="new-password"
-                   minlength="15" maxlength="64" required aria-describedby="password-help">
+                   minlength="15" maxlength="64" required aria-describedby="password-help"
+                   aria-invalid="{{ errors.password is defined ? 'true' : 'false' }}">
             <p id="password-help" class="field-help">15 à 64 caractères. Votre mot de passe est stocké sous forme hachée.</p>
+            {% if errors.password is defined %}<p class="field-error">{{ errors.password }}</p>{% endif %}
             <button class="button button-primary button-wide" type="submit"
                     data-loading-label="Création du compte…">Créer le compte</button>
         </form>

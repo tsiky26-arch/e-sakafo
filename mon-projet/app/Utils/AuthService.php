@@ -38,6 +38,55 @@ final class AuthService
         return (int) $count > 0;
     }
 
+    public function emailExistsForAnotherUser(string $email, int $userId): bool
+    {
+        return (int) $this->db->runQuery(
+            'SELECT COUNT(*) FROM users WHERE email = ? AND id <> ?',
+            [$email, $userId]
+        )->fetchColumn() > 0;
+    }
+
+    public function passwordMatches(int $userId, string $password): bool
+    {
+        $hash = $this->db->runQuery(
+            'SELECT password_hash FROM users WHERE id = ?',
+            [$userId]
+        )->fetchColumn();
+        return is_string($hash) && password_verify($password, $hash);
+    }
+
+    public function updateProfile(int $userId, string $name, string $email, string $currentPassword): void
+    {
+        if (!$this->passwordMatches($userId, $currentPassword)) {
+            throw new DomainException('Le mot de passe actuel est incorrect.');
+        }
+        if ($this->emailExistsForAnotherUser($email, $userId)) {
+            throw new DomainException('Cette adresse e-mail est déjà utilisée.');
+        }
+        try {
+            $this->db->runQuery(
+                'UPDATE users SET nom = ?, email = ? WHERE id = ?',
+                [$name, $email, $userId]
+            );
+        } catch (PDOException $exception) {
+            if ($exception->getCode() === '23000') {
+                throw new DomainException('Cette adresse e-mail est déjà utilisée.', 0, $exception);
+            }
+            throw $exception;
+        }
+    }
+
+    public function changePassword(int $userId, string $currentPassword, string $newPassword): void
+    {
+        if (!$this->passwordMatches($userId, $currentPassword)) {
+            throw new DomainException('Le mot de passe actuel est incorrect.');
+        }
+        $this->db->runQuery(
+            'UPDATE users SET password_hash = ? WHERE id = ?',
+            [password_hash($newPassword, PASSWORD_DEFAULT), $userId]
+        );
+    }
+
     public function register(string $name, string $email, string $password): bool
     {
         try {

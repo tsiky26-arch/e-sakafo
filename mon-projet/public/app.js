@@ -23,3 +23,20 @@ document.addEventListener('submit', function (event) {
     submitButton.setAttribute('aria-busy', 'true');
     submitButton.textContent = submitButton.dataset.loadingLabel || 'Envoi en cours…';
 });
+
+document.addEventListener('input', function (event) {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'search') {
+        return;
+    }
+
+    const form = input.form;
+    if (!(form instanceof HTMLFormElement) || form.dataset.searchDebounce === undefined) {
+        return;
+    }
+
+    window.clearTimeout(form.searchDebounceTimer);
+    form.searchDebounceTimer = window.setTimeout(function () {
+        form.requestSubmit();
+    }, 400);
+});

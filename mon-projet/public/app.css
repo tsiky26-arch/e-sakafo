@@ -233,6 +233,41 @@ input:hover, select:hover, textarea:hover { border-color: var(--green); }
 .form-actions { justify-content: flex-end; margin-top: 1.4rem; }
 .inline-form { gap: 0.5rem; }
 .inline-form select { min-width: 10rem; }
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+.filter-form label, .period-form label { display: block; margin-bottom: 0.3rem; font-weight: 700; }
+.filter-form input, .filter-form select { min-width: 0; }
+.field-error { margin: 0.25rem 0 0; color: #762820; font-size: 0.9rem; font-weight: 650; }
+[aria-invalid="true"] { border-color: var(--red); }
+.checkbox-label { display: flex !important; align-items: center; gap: 0.55rem; }
+.checkbox-label input { width: auto; min-height: auto; }
+.line-items { min-width: 0; margin: 1.5rem 0 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.6rem; }
+.line-items legend { padding: 0 0.35rem; font-weight: 750; }
+.order-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 0.25fr); gap: 0.75rem; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.metric-card .eyebrow { margin-bottom: 0.5rem; }
+.metric-value { margin-bottom: 0.25rem; color: var(--green-dark); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+.dashboard-panel { margin-top: 1rem; }
+.dashboard-panel > .page-heading { align-items: center; margin-bottom: 1.5rem; }
+.period-form { display: grid; grid-template-columns: repeat(2, minmax(130px, 1fr)) auto; align-items: end; gap: 0.65rem; }
+.chart-panel { margin: 1.5rem 0; }
+.chart-panel figcaption { margin-bottom: 0.75rem; color: var(--muted); font-weight: 650; }
+.revenue-chart { display: block; width: 100%; min-height: 130px; overflow: visible; }
+.chart-axis { stroke: #8c9a8f; stroke-width: 2; }
+.chart-line { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.section-title, .trash-section h2 { margin-top: 1.75rem; }
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.trash-section { margin-bottom: 1rem; }
+.site-header { flex-wrap: wrap; }
+.main-nav { flex: 1 1 100%; justify-content: center; flex-wrap: wrap; order: 3; }
+.account { margin-left: auto; }
 .sr-only {
     position: absolute;
     width: 1px;
@@ -263,13 +298,16 @@ input:hover, select:hover, textarea:hover { border-color: var(--green); }
 
 @media (max-width: 800px) {
     .site-header { flex-wrap: wrap; }
+    .main-nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
     .account { width: 100%; justify-content: flex-end; }
-    .form-layout, .auth-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .form-layout, .auth-layout, .profile-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .dashboard-cards { grid-template-columns: 1fr; }
+    .dashboard-panel > .page-heading { align-items: flex-start; flex-direction: column; }
     .auth-intro h1 { max-width: 20ch; }
 }
 @media (max-width: 560px) {
     .site-header { padding: 0.8rem 1rem; }
-    .main-nav { order: 3; width: 100%; }
+    .main-nav { width: 100%; }
     .account { justify-content: flex-start; flex-wrap: wrap; }
     .page-shell { width: calc(100% - 1.5rem); margin-top: 1.5rem; }
     .page-heading { align-items: flex-start; flex-direction: column; }
@@ -277,6 +315,10 @@ input:hover, select:hover, textarea:hover { border-color: var(--green); }
     .detail-wide { grid-column: auto; }
     .inline-form { align-items: stretch; flex-direction: column; }
     .pagination { font-size: 0.9rem; }
+    .period-form { width: 100%; grid-template-columns: 1fr 1fr; }
+    .period-form button { grid-column: 1 / -1; }
+    .order-line { grid-template-columns: 1fr; gap: 0; }
+    .filter-form { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

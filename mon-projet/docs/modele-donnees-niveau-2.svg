@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="900" viewBox="0 0 1360 900" role="img" aria-labelledby="title description">
+  <title id="title">Modèle de données E-sakafo niveau 2</title>
+  <desc id="description">Les utilisateurs créent leurs commandes. Les commandes appartiennent à un client et ont des lignes avec prix figé. Les lignes référencent des produits classés par catégorie. Clients, produits et commandes sont archivables.</desc>
+  <rect width="1360" height="900" fill="#f5f7f2"/>
+  <text x="48" y="52" fill="#174f3b" font-family="system-ui, sans-serif" font-size="30" font-weight="700">E-sakafo · Modèle de données niveau 2</text>
+  <text x="48" y="82" fill="#5b6b62" font-family="system-ui, sans-serif" font-size="15">Les données archivées gardent leur historique ; la corbeille admin applique les règles de clés étrangères.</text>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(48 130)">
+      <rect width="240" height="300" rx="12" fill="#fff" stroke="#174f3b" stroke-width="2"/>
+      <path d="M12 0h216a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#174f3b"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">users</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">nom, email unique</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">password_hash · TEXT</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">role · utilisateur /</text>
+      <text x="18" y="207" fill="#20342b" font-size="15">gestionnaire / admin</text>
+      <text x="18" y="250" fill="#5b6b62" font-size="13">Échecs connexion temporisés</text>
+    </g>
+    <g transform="translate(340 130)">
+      <rect width="250" height="300" rx="12" fill="#fff" stroke="#174f3b" stroke-width="2"/>
+      <path d="M12 0h226a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#174f3b"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">clients</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">nom, téléphone unique</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">adresse, notes</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">actif · 0 / 1</text>
+      <text x="18" y="216" fill="#20342b" font-size="15">deleted_at · NULLable</text>
+      <text x="18" y="260" fill="#5b6b62" font-size="13">Référencé : purge bloquée</text>
+    </g>
+    <g transform="translate(640 130)">
+      <rect width="280" height="330" rx="12" fill="#fff" stroke="#174f3b" stroke-width="2"/>
+      <path d="M12 0h256a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#174f3b"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">commandes</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">FK client_id · RESTRICT</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">FK user_id · SET NULL</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">statut · draft / validated /</text>
+      <text x="18" y="207" fill="#20342b" font-size="15">delivered / cancelled</text>
+      <text x="18" y="239" fill="#20342b" font-size="15">total recalculé, cree_le</text>
+      <text x="18" y="271" fill="#20342b" font-size="15">deleted_at · NULLable</text>
+      <text x="18" y="306" fill="#5b6b62" font-size="13">Total = somme des lignes</text>
+    </g>
+    <g transform="translate(970 130)">
+      <rect width="330" height="300" rx="12" fill="#fff" stroke="#174f3b" stroke-width="2"/>
+      <path d="M12 0h306a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#174f3b"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">lignes_commande</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">FK commande_id · CASCADE</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">FK plat_id · RESTRICT</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">quantite · entier &gt; 0</text>
+      <text x="18" y="216" fill="#20342b" font-size="15">prix_unitaire · copie du prix</text>
+      <text x="18" y="260" fill="#5b6b62" font-size="13">Prix historique conservé</text>
+    </g>
+    <g transform="translate(640 570)">
+      <rect width="280" height="230" rx="12" fill="#fff" stroke="#a34a16" stroke-width="2"/>
+      <path d="M12 0h256a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#a34a16"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">plats</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">nom unique, prix ≥ 0</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">stock entier ≥ 0</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">disponible, deleted_at</text>
+      <text x="18" y="214" fill="#20342b" font-size="15">FK categorie_id · RESTRICT</text>
+    </g>
+    <g transform="translate(340 570)">
+      <rect width="250" height="230" rx="12" fill="#fff" stroke="#a34a16" stroke-width="2"/>
+      <path d="M12 0h226a12 12 0 0 1 12 12v45H0V12A12 12 0 0 1 12 0" fill="#a34a16"/>
+      <text x="18" y="37" fill="#fff" font-size="19" font-weight="700">categories</text>
+      <text x="18" y="88" fill="#20342b" font-size="15">PK id · INTEGER</text>
+      <text x="18" y="120" fill="#20342b" font-size="15">code unique · TEXT</text>
+      <text x="18" y="152" fill="#20342b" font-size="15">nom unique · TEXT</text>
+      <text x="18" y="184" fill="#20342b" font-size="15">actif · 0 / 1</text>
+    </g>
+    <path d="M590 270h50" stroke="#20342b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="592" y="251" fill="#20342b" font-size="12">client 1 → n</text>
+    <path d="M920 270h50" stroke="#20342b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="923" y="251" fill="#20342b" font-size="12">commande 1 → n</text>
+    <path d="M920 684h40l50-260" fill="none" stroke="#20342b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="935" y="604" fill="#20342b" font-size="12">plat 1 → n lignes</text>
+    <path d="M590 685h50" stroke="#20342b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="593" y="666" fill="#20342b" font-size="12">catégorie 1 → n</text>
+    <path d="M168 430v105h612v-75" fill="none" stroke="#20342b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="380" y="516" fill="#20342b" font-size="13">utilisateur 1 → n commandes</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#20342b"/>
+    </marker>
+  </defs>
+</svg>

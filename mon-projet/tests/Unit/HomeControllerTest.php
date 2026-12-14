@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class HomeControllerTest extends TestCase
 {
-    public function testIndexRedirectsToClientList(): void
+    public function testIndexRedirectsToDashboard(): void
     {
         $app = $this->getMockBuilder(Engine::class)
             ->disableOriginalConstructor()
@@ -20,7 +20,7 @@ class HomeControllerTest extends TestCase
 
         $app->expects($this->once())
             ->method('redirect')
-            ->with('/clients');
+            ->with('/tableau-de-bord');
 
         $config = new Config(['app' => ['base_url' => '/']]);
 

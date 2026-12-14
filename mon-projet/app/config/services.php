@@ -77,6 +77,7 @@ $twig = new Environment($loader, [
     'cache' => $config->isDebug() ? false : $twigCache,
     'debug' => $config->isDebug(),
     'auto_reload' => $config->isDebug(),
+    'autoescape' => 'html',
 ]);
 
 $twig->addGlobal('csp_nonce', $nonce);

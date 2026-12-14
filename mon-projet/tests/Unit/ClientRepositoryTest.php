@@ -31,6 +31,7 @@ class ClientRepositoryTest extends TestCase
                 adresse TEXT,
                 notes TEXT,
                 actif INTEGER NOT NULL DEFAULT 1,
+                deleted_at TEXT,
                 cree_le TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )"
         );

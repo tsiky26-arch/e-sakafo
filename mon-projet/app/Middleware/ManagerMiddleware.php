@@ -40,7 +40,7 @@ final class ManagerMiddleware
             return true;
         }
 
-        $this->auth->setFlash('error', 'La suppression est réservée au gestionnaire.');
+        $this->auth->setFlash('error', 'Cette action est réservée aux Gestionnaires et Administrateurs.');
         $this->app->redirect($this->config->baseUrl() . 'clients');
         return false;
     }

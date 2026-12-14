@@ -26,11 +26,11 @@ Une route associe une méthode HTTP et un motif d’URL à une action, ce qui do
 Sources : [FlightPHP — Routing](https://docs.flightphp.com/en/v3/learn/routing), [MDN — HTTP 404](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404).
 
 ### Pagination, tri et filtres
-Charger toutes les lignes devient lent et consomme inutilement la mémoire ; il faut donc filtrer, trier et paginer dans la requête SQL avant de rendre la page. E-sakafo affiche 10 fiches par page, trie par nom puis identifiant pour garder un ordre stable, et borne les numéros de page ; la taille est un réglage provisoire à valider avec les utilisateurs. La recherche et les filtres détaillés seront ajoutés au niveau 2, en conservant cette exécution côté serveur et des paramètres liés.
+Charger toutes les lignes devient lent et consomme inutilement la mémoire ; il faut donc filtrer, trier et paginer dans la requête SQL avant de rendre la page. E-sakafo affiche 10 clients ou 20 produits/commandes par page, trie uniquement par colonnes autorisées côté serveur, et garde recherche, filtre, tri et sens dans l’adresse. Les paramètres sont validés puis appliqués avant la pagination ; la taille reste à valider avec les utilisateurs.
 Sources : [SQLite — SELECT, ORDER BY et LIMIT/OFFSET](https://www.sqlite.org/lang_select.html), [Material UI — Tables et pagination](https://mui.com/material-ui/react-table/).
 
 ### Détail et problème N+1
-Le problème N+1 apparaît lorsqu’une première requête charge une liste puis qu’une requête supplémentaire est exécutée pour chaque élément lié. Pour les commandes, les relations client, lignes et plats devront être chargées par requêtes groupées ou jointures, plutôt que dans une boucle. Pour une fiche dont l’identifiant n’existe pas, E-sakafo affiche une page 404.
+Le problème N+1 apparaît lorsqu’une première requête charge une liste puis qu’une requête supplémentaire est exécutée pour chaque élément lié. La liste de commandes joint les clients et les auteurs, et le détail charge les lignes et produits en une seule requête groupée. Pour une fiche dont l’identifiant n’existe pas, E-sakafo affiche une page 404.
 Sources : [Doctrine ORM — Extra Lazy Associations et chargement des relations](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/working-with-associations.html), [FlightPHP — Routing](https://docs.flightphp.com/en/v3/learn/routing).
 
 ## Formulaires, suppression et compte
@@ -40,17 +40,17 @@ Le navigateur aide à saisir les bons formats, mais le serveur doit revérifier 
 Sources : [OWASP — Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [W3C WAI — Notifications de formulaire](https://www.w3.org/WAI/tutorials/forms/notifications/).
 
 ### Suppression et données liées
-Une suppression logique marque une fiche inactive sans effacer l’historique ; elle est préférable ici, car les commandes conservent leur référence au client. Les clés étrangères imposent le sort des données liées : une commande interdit la suppression physique d’un client, les lignes d’une commande suivent la suppression physique de cette commande, et un plat référencé reste protégé. L’interface demande confirmation et le serveur contrôle le rôle Gestionnaire ou Administrateur avant l’archivage.
+Une suppression logique remplit `deleted_at` et masque le client, le produit ou la commande des listes, sans supprimer son historique. Les commandes gardent leur client et leur prix unitaire historique ; la purge définitive d’un client référencé ou d’un produit présent dans une ligne est refusée. La suppression physique d’une commande archivée supprime ses lignes en cascade. L’archivage d’un produit ou d’un client est réservé au Gestionnaire/Administrateur ; la purge à l’Administrateur.
 Sources : [SQLite — Foreign Key Constraints](https://www.sqlite.org/foreignkeys.html), [OWASP — Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
 
 ### Profil et changements sensibles
-Un changement de mot de passe devrait demander le mot de passe actuel et un changement d’adresse e-mail devrait confirmer la nouvelle adresse avant qu’elle devienne l’identifiant de connexion. Le rôle n’est pas modifiable depuis un formulaire de profil ; il relève de l’administration. Le profil et la récupération de mot de passe ne sont pas inclus dans le niveau 1 et restent à réaliser.
+Le changement de mot de passe demande le mot de passe actuel. Le profil permet de modifier le nom et l’e-mail, avec re-saisie du mot de passe actuel ; le rôle n’est jamais accepté par ce formulaire. La confirmation de la nouvelle adresse par e-mail n’est pas encore intégrée : elle reste une limite avant une mise en production.
 Sources : [OWASP — Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP — Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).
 
 ## Tableau de bord et retours
 
 ### Indicateurs et graphique
-Pour une gargote, les trois indicateurs proposés sont les commandes du jour, le chiffre d’affaires encaissé aujourd’hui et les commandes en préparation ; chacun doit afficher sa période et provenir des mêmes données que les listes. Une courbe convient à l’évolution quotidienne d’un chiffre dans le temps, alors qu’un graphique de catégories convient à la comparaison de catégories. Le tableau de bord est un objectif du niveau 2, pas une fonctionnalité livrée dans cette première étape.
+Pour une gargote, les indicateurs sont le nombre de commandes créées aujourd’hui, le montant des commandes livrées/payées aujourd’hui et le nombre de commandes en attente. L’utilisateur choisit une période maximale de 31 jours ; le nombre de commandes inclut les annulées comme la liste sans filtre et le chiffre d’affaires ne compte que les livrées/payées. Une courbe convient à l’évolution quotidienne dans le temps ; un tableau accessible expose aussi les montants exacts.
 Sources : [Chart.js — Line Chart](https://www.chartjs.org/docs/latest/charts/line.html), cahier des charges fourni, section 4 « Tableau de bord ».
 
 ### États et messages
@@ -64,11 +64,11 @@ Un persona résume un groupe d’utilisateurs, ses objectifs et ses contraintes 
 Sources : [GOV.UK Service Manual — User needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs), [Nielsen Norman Group — Personas](https://www.nngroup.com/articles/persona/).
 
 ### Organisation du menu et tri par cartes
-Le menu doit nommer les tâches principales avec les mots du métier et éviter les destinations redondantes. Le tri par cartes est une méthode de recherche où les participants regroupent des éléments pour révéler leur modèle mental ; ce n’est pas un tri visuel automatique de la liste de données. Le menu actuel se limite à Clients et, pour l’administrateur, Comptes.
+Le menu doit nommer les tâches principales avec les mots du métier et éviter les destinations redondantes. Le tri par cartes est une méthode de recherche où les participants regroupent des éléments pour révéler leur modèle mental ; ce n’est pas un tri visuel automatique de la liste de données. Le menu donne accès au tableau de bord, aux clients, produits, commandes et profil ; Comptes et Corbeille sont réservés à l’administrateur.
 Sources : [Nielsen Norman Group — Card Sorting](https://www.nngroup.com/articles/card-sorting-definition/), [GOV.UK Design System](https://design-system.service.gov.uk/).
 
 ### Charte graphique, grille et typographie
-Une charte rassemble couleurs, typographies, composants, règles d’usage et exemples pour garder une interface cohérente. E-sakafo utilise une palette vert foncé/crème, des polices système et des espacements constants ; la maquette SVG montre la connexion, la liste et le détail. Ces choix sont une première proposition, à tester avec l’équipe avant de les figer.
+Une charte rassemble couleurs, typographies, composants, règles d’usage et exemples pour garder une interface cohérente. E-sakafo utilise une palette vert foncé/crème, des polices système et des espacements constants ; la charte et la maquette de niveau 2 décrivent les composants, le tableau de bord et le parcours de commande. Ces choix restent à tester avec l’équipe avant de les figer.
 Sources : [GOV.UK Design System](https://design-system.service.gov.uk/), [GOV.UK Service Manual — Design](https://www.gov.uk/service-manual/design).
 
 ### Contraste et zones tactiles
@@ -80,11 +80,11 @@ Un design system réunit des décisions de conception, des composants réutilisa
 Sources : [GOV.UK Design System](https://design-system.service.gov.uk/), [W3C WAI — Notifications de formulaire](https://www.w3.org/WAI/tutorials/forms/notifications/).
 
 ### Maquette et test utilisateur
-Une maquette sert à discuter du parcours et de l’organisation avant de finaliser les écrans ; elle ne prouve pas à elle seule que le parcours convient. Le fichier [maquette-esakafo.svg](./maquettes/maquette-esakafo.svg) présente les écrans principaux du niveau 1. Le test à mener consiste à demander à un employé et à un gestionnaire de créer, retrouver et archiver une fiche, puis à noter les hésitations et les erreurs observées.
+Une maquette sert à discuter du parcours et de l’organisation avant de finaliser les écrans ; elle ne prouve pas à elle seule que le parcours convient. Le fichier [maquette-esakafo.svg](./maquettes/maquette-esakafo.svg) présente le socle du niveau 1 et [maquette-niveau-2.svg](./maquettes/maquette-niveau-2.svg) le tableau de bord et le parcours de commande. Le test à mener consiste à demander à un employé et à un gestionnaire de créer, valider, retrouver et annuler une commande, puis à noter les hésitations et erreurs ; aucun test extérieur n’est déclaré réalisé.
 Sources : [GOV.UK Service Manual — User needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs), [GOV.UK Design System](https://design-system.service.gov.uk/).
 
 ## Limites et points ouverts
 
-- L’inscription ne vérifie pas encore l’adresse e-mail ; l’administrateur initial doit être promu depuis la base par une personne de confiance.
-- La réinitialisation de mot de passe, le profil, les produits, les commandes, la recherche, les filtres et le tableau de bord sont hors du niveau 1.
+- L’inscription et le changement d’e-mail ne vérifient pas encore l’adresse ; l’administrateur initial doit être promu depuis la base par une personne de confiance.
+- La réinitialisation par e-mail, les tests utilisateurs extérieurs et le chemin MySQL restent à réaliser ou confirmer.
 - Les parcours et indicateurs sont des hypothèses tant qu’ils n’ont pas été testés auprès des utilisateurs réels.

@@ -3,7 +3,7 @@
 {% block title %}{{ title }} · E-sakafo{% endblock %}
 
 {% block body %}
-<p class="breadcrumb"><a href="{{ editing ? base_url ~ 'clients/' ~ form.id : base_url ~ 'clients' }}">← Annuler</a></p>
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{ base_url }}clients?{{ filters_query }}">Clients</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ title }}</span></nav>
 <section class="form-layout">
     <div>
         <p class="eyebrow">Répertoire clients</p>
@@ -19,22 +19,26 @@
                 </ul>
             </div>
         {% endif %}
-        <form action="{{ editing ? base_url ~ 'clients/' ~ form.id ~ '/modifier' : base_url ~ 'clients' }}"
+        <form action="{{ editing ? base_url ~ 'clients/' ~ form.id ~ '/modifier?' ~ filters_query : base_url ~ 'clients' }}"
               method="post" data-loading>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <label for="nom">Nom du client <span aria-hidden="true">*</span></label>
             <input id="nom" name="nom" type="text" required minlength="2" maxlength="120"
-                   value="{{ form.nom }}" autofocus>
+                   value="{{ form.nom }}" autofocus aria-invalid="{{ errors.nom is defined ? 'true' : 'false' }}">
+            {% if errors.nom is defined %}<p class="field-error" id="nom-error">{{ errors.nom }}</p>{% endif %}
             <label for="telephone">Téléphone</label>
             <input id="telephone" name="telephone" type="tel" maxlength="30"
-                   value="{{ form.telephone }}">
+                   value="{{ form.telephone }}" aria-invalid="{{ errors.telephone is defined ? 'true' : 'false' }}">
+            {% if errors.telephone is defined %}<p class="field-error" id="telephone-error">{{ errors.telephone }}</p>{% endif %}
             <label for="adresse">Adresse</label>
             <input id="adresse" name="adresse" type="text" maxlength="255"
-                   value="{{ form.adresse }}">
+                   value="{{ form.adresse }}" aria-invalid="{{ errors.adresse is defined ? 'true' : 'false' }}">
+            {% if errors.adresse is defined %}<p class="field-error" id="adresse-error">{{ errors.adresse }}</p>{% endif %}
             <label for="notes">Notes</label>
-            <textarea id="notes" name="notes" rows="4" maxlength="2000">{{ form.notes }}</textarea>
+            <textarea id="notes" name="notes" rows="4" maxlength="2000" aria-invalid="{{ errors.notes is defined ? 'true' : 'false' }}">{{ form.notes }}</textarea>
+            {% if errors.notes is defined %}<p class="field-error" id="notes-error">{{ errors.notes }}</p>{% endif %}
             <div class="action-row form-actions">
-                <a class="button button-secondary" href="{{ editing ? base_url ~ 'clients/' ~ form.id : base_url ~ 'clients' }}">Annuler</a>
+                <a class="button button-secondary" href="{{ editing ? base_url ~ 'clients/' ~ form.id ~ '?' ~ filters_query : base_url ~ 'clients' }}">Annuler</a>
                 <button class="button button-primary" type="submit"
                         data-loading-label="Enregistrement…">{{ editing ? 'Enregistrer les modifications' : 'Créer le client' }}</button>
             </div>

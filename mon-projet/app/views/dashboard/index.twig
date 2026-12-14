@@ -1,0 +1,44 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Tableau de bord · E-sakafo{% endblock %}
+
+{% block body %}
+<section class="page-heading">
+    <div><p class="eyebrow">Vue d’ensemble</p><h1>Tableau de bord</h1><p class="muted">{% if auth_user.role in ['gestionnaire', 'administrateur'] %}Toutes les commandes{% else %}Vos commandes{% endif %}</p></div>
+</section>
+<section class="dashboard-cards" aria-label="Indicateurs">
+    <article class="panel metric-card"><p class="eyebrow">Commandes aujourd’hui</p><p class="metric-value">{{ today_orders }}</p><p class="muted">Toutes les commandes créées aujourd’hui</p></article>
+    <article class="panel metric-card"><p class="eyebrow">Chiffre d’affaires aujourd’hui</p><p class="metric-value">{{ today_revenue|number_format(0, ',', ' ') }} Ar</p><p class="muted">Commandes livrées ou payées</p></article>
+    <article class="panel metric-card"><p class="eyebrow">Commandes en attente</p><p class="metric-value">{{ pending_orders }}</p><p class="muted">Brouillons et commandes validées</p></article>
+</section>
+<section class="panel dashboard-panel">
+    <div class="page-heading">
+        <div><h2>Activité sur la période</h2><p class="muted">{{ period_orders }} commande{{ period_orders == 1 ? '' : 's' }} · {{ period_revenue|number_format(0, ',', ' ') }} Ar encaissés</p></div>
+        <form class="period-form" action="{{ base_url }}tableau-de-bord" method="get">
+            <div><label for="period-from">Du</label><input id="period-from" name="from" type="date" value="{{ from }}" required></div>
+            <div><label for="period-to">Au</label><input id="period-to" name="to" type="date" value="{{ to }}" required></div>
+            <button class="button button-secondary" type="submit">Voir la période</button>
+        </form>
+    </div>
+    {% if period_orders == 0 %}
+        <div class="empty-state"><h3>Aucune commande sur cette période</h3><p>Choisissez d’autres dates ou prenez une nouvelle commande.</p></div>
+    {% else %}
+        <figure class="chart-panel">
+            <figcaption>Évolution quotidienne du chiffre d’affaires livré — la période affiche jusqu’à 31 jours.</figcaption>
+            <svg class="revenue-chart" viewBox="0 0 960 190" role="img" aria-labelledby="chart-title chart-desc">
+                <title id="chart-title">Chiffre d’affaires par jour</title>
+                <desc id="chart-desc">Courbe des ventes livrées du {{ from }} au {{ to }}. Le tableau sous le graphique contient les valeurs exactes.</desc>
+                <line x1="40" y1="150" x2="920" y2="150" class="chart-axis"></line>
+                <polyline points="{{ chart_points }}" class="chart-line"></polyline>
+            </svg>
+        </figure>
+        <div class="table-wrap">
+            <table>
+                <caption>Chiffre d’affaires par jour</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Chiffre d’affaires livré</th></tr></thead>
+                <tbody>{% for point in series %}<tr><th scope="row">{{ point.date }}</th><td>{{ point.revenue|number_format(0, ',', ' ') }} Ar</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

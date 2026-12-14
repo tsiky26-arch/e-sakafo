@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#174f3b">
     <title>{% block title %}E-sakafo{% endblock %}</title>
     <link rel="stylesheet" href="{{ base_url }}app.css">
-    <script src="{{ base_url }}app.js" defer></script>
+    <script src="{{ base_url }}app.js" nonce="{{ csp_nonce }}" defer></script>
     {% block head %}{% endblock %}
 </head>
 <body>
@@ -18,9 +18,13 @@
         </a>
         <nav class="main-nav" aria-label="Navigation principale">
             {% if auth_user %}
+                <a href="{{ base_url }}tableau-de-bord">Tableau de bord</a>
                 <a href="{{ base_url }}clients">Clients</a>
+                <a href="{{ base_url }}produits">Produits</a>
+                <a href="{{ base_url }}commandes">Commandes</a>
                 {% if auth_user.role == 'administrateur' %}
                     <a href="{{ base_url }}admin/utilisateurs">Comptes</a>
+                    <a href="{{ base_url }}admin/corbeille">Corbeille</a>
                 {% endif %}
             {% else %}
                 <a href="{{ base_url }}connexion">Connexion</a>
@@ -35,6 +39,7 @@
                     'gestionnaire': 'Gestionnaire',
                     'administrateur': 'Administrateur'
                 }) }}</span>
+                <a class="button button-quiet button-small" href="{{ base_url }}profil">Mon profil</a>
                 <form action="{{ base_url }}deconnexion" method="post">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <button class="button button-quiet button-small" type="submit">Déconnexion</button>
@@ -44,7 +49,10 @@
     </header>
     <main id="contenu" class="page-shell">
         {% if flash %}
-            <div class="notice notice-{{ flash.type }}" role="status">{{ flash.message }}</div>
+            <div class="notice notice-{{ flash.type }}" role="status">
+                <span aria-hidden="true">{{ flash.type == 'success' ? '✓' : '⚠' }}</span>
+                {{ flash.message }}
+            </div>
         {% endif %}
         {% block body %}{% endblock %}
     </main>

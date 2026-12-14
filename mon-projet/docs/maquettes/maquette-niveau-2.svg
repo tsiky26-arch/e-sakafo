@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title description">
+  <title id="title">Maquette E-sakafo niveau 2</title>
+  <desc id="description">Maquette de bureau avec tableau de bord, liste des commandes et formulaire de création de commande.</desc>
+  <rect width="1440" height="960" fill="#f5f7f2"/>
+  <text x="54" y="52" fill="#174f3b" font-family="system-ui, sans-serif" font-size="30" font-weight="700">E-sakafo · Maquette de niveau 2</text>
+  <text x="54" y="82" fill="#5b6b62" font-family="system-ui, sans-serif" font-size="16">Parcours : tableau de bord → commandes filtrées → détail / formulaire</text>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(48 120)">
+      <rect width="430" height="780" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <path d="M18 0h394a18 18 0 0 1 18 18v48H0V18A18 18 0 0 1 18 0" fill="#174f3b"/>
+      <rect y="48" width="430" height="18" fill="#174f3b"/>
+      <text x="24" y="42" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="26" y="112" fill="#a34a16" font-size="13" font-weight="700">VUE D’ENSEMBLE</text>
+      <text x="26" y="151" fill="#20342b" font-size="27" font-weight="700">Tableau de bord</text>
+      <rect x="22" y="178" width="386" height="112" rx="12" fill="#fff" stroke="#d7e1d8"/>
+      <text x="42" y="211" fill="#a34a16" font-size="12" font-weight="700">COMMANDES AUJOURD’HUI</text>
+      <text x="42" y="258" fill="#103c2d" font-size="34" font-weight="800">18</text>
+      <rect x="22" y="306" width="386" height="112" rx="12" fill="#fff" stroke="#d7e1d8"/>
+      <text x="42" y="339" fill="#a34a16" font-size="12" font-weight="700">CHIFFRE D’AFFAIRES ENCAISSÉ</text>
+      <text x="42" y="386" fill="#103c2d" font-size="32" font-weight="800">124 500 Ar</text>
+      <rect x="22" y="434" width="386" height="112" rx="12" fill="#fff" stroke="#d7e1d8"/>
+      <text x="42" y="467" fill="#a34a16" font-size="12" font-weight="700">COMMANDES EN ATTENTE</text>
+      <text x="42" y="514" fill="#103c2d" font-size="34" font-weight="800">4</text>
+      <rect x="22" y="562" width="386" height="202" rx="12" fill="#fff" stroke="#d7e1d8"/>
+      <text x="42" y="596" fill="#20342b" font-size="17" font-weight="700">Évolution des ventes</text>
+      <line x1="48" y1="720" x2="380" y2="720" stroke="#8c9a8f" stroke-width="2"/>
+      <polyline points="52,695 105,675 158,686 211,638 264,652 317,610 370,625" fill="none" stroke="#174f3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="744" fill="#5b6b62" font-size="12">Période sélectionnable · données livrées</text>
+    </g>
+    <g transform="translate(505 120)">
+      <rect width="430" height="780" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <path d="M18 0h394a18 18 0 0 1 18 18v48H0V18A18 18 0 0 1 18 0" fill="#174f3b"/>
+      <rect y="48" width="430" height="18" fill="#174f3b"/>
+      <text x="24" y="42" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="26" y="112" fill="#a34a16" font-size="13" font-weight="700">VENTES</text>
+      <text x="26" y="151" fill="#20342b" font-size="27" font-weight="700">Commandes</text>
+      <rect x="267" y="122" width="142" height="42" rx="7" fill="#174f3b"/>
+      <text x="281" y="149" fill="#fff" font-size="13" font-weight="700">+ Prendre commande</text>
+      <rect x="20" y="181" width="390" height="154" rx="10" fill="#fff" stroke="#d7e1d8"/>
+      <text x="38" y="211" fill="#20342b" font-size="13" font-weight="700">RECHERCHE</text>
+      <rect x="38" y="222" width="350" height="38" rx="5" fill="#fff" stroke="#aebdb2"/>
+      <text x="50" y="247" fill="#7b8980" font-size="12">Client, produit ou numéro</text>
+      <text x="38" y="291" fill="#20342b" font-size="13" font-weight="700">STATUT</text>
+      <rect x="100" y="268" width="138" height="40" rx="5" fill="#fff" stroke="#aebdb2"/>
+      <text x="113" y="294" fill="#20342b" font-size="12">Tous</text>
+      <text x="254" y="291" fill="#20342b" font-size="13" font-weight="700">DU / AU</text>
+      <rect x="317" y="268" width="70" height="40" rx="5" fill="#fff" stroke="#aebdb2"/>
+      <rect x="20" y="353" width="390" height="410" rx="10" fill="#fff" stroke="#d7e1d8"/>
+      <rect x="20" y="353" width="390" height="47" rx="10" fill="#e8f2eb"/>
+      <text x="35" y="382" fill="#5b6b62" font-size="11" font-weight="700">N°</text>
+      <text x="82" y="382" fill="#5b6b62" font-size="11" font-weight="700">CLIENT</text>
+      <text x="216" y="382" fill="#5b6b62" font-size="11" font-weight="700">STATUT</text>
+      <text x="315" y="382" fill="#5b6b62" font-size="11" font-weight="700">TOTAL</text>
+      <g fill="#20342b" font-size="12">
+        <text x="35" y="435">#42</text><text x="82" y="435">Rakoto Jean</text><text x="216" y="435">Validée</text><text x="315" y="435">7 500 Ar</text>
+        <text x="35" y="490">#41</text><text x="82" y="490">Rabe Nirina</text><text x="216" y="490">Livrée</text><text x="315" y="490">4 500 Ar</text>
+        <text x="35" y="545">#40</text><text x="82" y="545">Andria Mialy</text><text x="216" y="545">Brouillon</text><text x="315" y="545">6 000 Ar</text>
+      </g>
+      <path d="M20 458h390M20 513h390M20 568h390" stroke="#d7e1d8"/>
+      <rect x="38" y="624" width="350" height="72" rx="8" fill="#e8f2eb"/>
+      <text x="56" y="654" fill="#174f3b" font-size="13" font-weight="700">Filtres conservés dans l’adresse</text>
+      <text x="56" y="678" fill="#5b6b62" font-size="12">Tri serveur · pagination · état vide</text>
+    </g>
+    <g transform="translate(962 120)">
+      <rect width="430" height="780" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <path d="M18 0h394a18 18 0 0 1 18 18v48H0V18A18 18 0 0 1 18 0" fill="#174f3b"/>
+      <rect y="48" width="430" height="18" fill="#174f3b"/>
+      <text x="24" y="42" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="26" y="112" fill="#174f3b" font-size="13" font-weight="600">Commandes / Nouveau</text>
+      <text x="26" y="158" fill="#a34a16" font-size="13" font-weight="700">VENTES</text>
+      <text x="26" y="197" fill="#20342b" font-size="26" font-weight="700">Prendre une commande</text>
+      <text x="28" y="247" fill="#20342b" font-size="13" font-weight="700">CLIENT</text>
+      <rect x="28" y="259" width="374" height="44" rx="6" fill="#fff" stroke="#aebdb2"/>
+      <text x="42" y="287" fill="#7b8980" font-size="13">Choisir un client</text>
+      <text x="28" y="340" fill="#20342b" font-size="13" font-weight="700">MODE DE CONSOMMATION</text>
+      <rect x="28" y="352" width="374" height="44" rx="6" fill="#fff" stroke="#aebdb2"/>
+      <text x="42" y="380" fill="#20342b" font-size="13">Sur place</text>
+      <text x="28" y="436" fill="#20342b" font-size="15" font-weight="700">Produits commandés</text>
+      <rect x="28" y="452" width="374" height="108" rx="8" fill="#fff" stroke="#d7e1d8"/>
+      <text x="44" y="482" fill="#20342b" font-size="12" font-weight="700">PRODUIT</text>
+      <rect x="44" y="491" width="220" height="42" rx="5" fill="#fff" stroke="#aebdb2"/>
+      <text x="56" y="517" fill="#20342b" font-size="12">Vary amin’anana · 4 500 Ar</text>
+      <text x="280" y="482" fill="#20342b" font-size="12" font-weight="700">QUANTITÉ</text>
+      <rect x="280" y="491" width="104" height="42" rx="5" fill="#fff" stroke="#aebdb2"/>
+      <text x="295" y="517" fill="#20342b" font-size="13">2</text>
+      <rect x="28" y="580" width="374" height="68" rx="8" fill="#e8f2eb"/>
+      <text x="45" y="609" fill="#174f3b" font-size="13" font-weight="700">Brouillon · total recalculé côté serveur</text>
+      <text x="45" y="632" fill="#5b6b62" font-size="12">Le stock est réservé à la validation.</text>
+      <rect x="28" y="684" width="166" height="48" rx="7" fill="#fff" stroke="#d7e1d8"/>
+      <text x="83" y="714" fill="#174f3b" font-size="13" font-weight="700">Annuler</text>
+      <rect x="204" y="684" width="198" height="48" rx="7" fill="#174f3b"/>
+      <text x="231" y="714" fill="#fff" font-size="13" font-weight="700">Créer le brouillon</text>
+    </g>
+  </g>
+</svg>
