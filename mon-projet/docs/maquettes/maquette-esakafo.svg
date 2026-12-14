@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title description">
+  <title id="title">Maquette E-sakafo, connexion et gestion des clients</title>
+  <desc id="description">Trois écrans filaires : connexion, liste des clients et fiche client, avec navigation, messages et actions.</desc>
+  <rect width="1440" height="920" fill="#f5f7f2"/>
+  <text x="60" y="58" fill="#174f3b" font-family="system-ui, sans-serif" font-size="30" font-weight="700">E-sakafo · Maquettes de niveau 1</text>
+  <text x="60" y="88" fill="#5b6b62" font-family="system-ui, sans-serif" font-size="16">Parcours : connexion → liste → détail / formulaire → confirmation</text>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(60 130)">
+      <rect width="390" height="720" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <rect width="390" height="62" rx="18" fill="#174f3b"/>
+      <rect y="44" width="390" height="18" fill="#174f3b"/>
+      <text x="24" y="40" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="34" y="132" fill="#a34a16" font-size="13" font-weight="700">BIENVENUE À LA GARGOTE</text>
+      <text x="34" y="178" fill="#20342b" font-size="26" font-weight="700">Connectez-vous</text>
+      <text x="34" y="208" fill="#5b6b62" font-size="15">Retrouvez les fiches clients.</text>
+      <rect x="28" y="245" width="334" height="430" rx="14" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <text x="52" y="288" fill="#20342b" font-size="21" font-weight="700">Connexion</text>
+      <text x="52" y="333" fill="#20342b" font-size="14" font-weight="600">Adresse e-mail</text>
+      <rect x="52" y="345" width="286" height="46" rx="6" fill="#fff" stroke="#aebdb2"/>
+      <text x="66" y="374" fill="#7b8980" font-size="14">nom@exemple.mg</text>
+      <text x="52" y="430" fill="#20342b" font-size="14" font-weight="600">Mot de passe</text>
+      <rect x="52" y="442" width="286" height="46" rx="6" fill="#fff" stroke="#aebdb2"/>
+      <text x="66" y="471" fill="#7b8980" font-size="14">••••••••••••</text>
+      <rect x="52" y="518" width="286" height="48" rx="7" fill="#174f3b"/>
+      <text x="127" y="548" fill="#fff" font-size="15" font-weight="700">Se connecter</text>
+      <text x="79" y="612" fill="#5b6b62" font-size="14">Pas encore de compte ?</text>
+      <text x="235" y="612" fill="#174f3b" font-size="14" font-weight="700">Inscription</text>
+    </g>
+    <g transform="translate(525 130)">
+      <rect width="390" height="720" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <rect width="390" height="62" rx="18" fill="#174f3b"/>
+      <rect y="44" width="390" height="18" fill="#174f3b"/>
+      <text x="24" y="40" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="24" y="111" fill="#a34a16" font-size="13" font-weight="700">RÉPERTOIRE</text>
+      <text x="24" y="151" fill="#20342b" font-size="28" font-weight="700">Clients</text>
+      <text x="24" y="178" fill="#5b6b62" font-size="14">3 clients actifs</text>
+      <rect x="220" y="122" width="146" height="44" rx="7" fill="#174f3b"/>
+      <text x="238" y="149" fill="#fff" font-size="13" font-weight="700">+ Nouveau client</text>
+      <rect x="20" y="207" width="350" height="445" rx="12" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <rect x="20" y="207" width="350" height="48" rx="12" fill="#e8f2eb"/>
+      <text x="38" y="237" fill="#5b6b62" font-size="12" font-weight="700">NOM</text>
+      <text x="180" y="237" fill="#5b6b62" font-size="12" font-weight="700">TÉLÉPHONE</text>
+      <text x="38" y="291" fill="#20342b" font-size="14" font-weight="700">Rakoto Jean</text>
+      <text x="180" y="291" fill="#20342b" font-size="13">034 12 345 67</text>
+      <line x1="20" y1="314" x2="370" y2="314" stroke="#d7e1d8"/>
+      <text x="38" y="350" fill="#20342b" font-size="14" font-weight="700">Rabe Nirina</text>
+      <text x="180" y="350" fill="#20342b" font-size="13">032 98 765 43</text>
+      <line x1="20" y1="373" x2="370" y2="373" stroke="#d7e1d8"/>
+      <text x="38" y="409" fill="#20342b" font-size="14" font-weight="700">Andria Mialy</text>
+      <text x="180" y="409" fill="#20342b" font-size="13">033 45 678 90</text>
+      <rect x="42" y="480" width="306" height="75" rx="8" fill="#e8f2eb"/>
+      <text x="58" y="510" fill="#174f3b" font-size="14" font-weight="700">État vide prévu</text>
+      <text x="58" y="535" fill="#5b6b62" font-size="13">Un message et un bouton de création.</text>
+      <text x="135" y="622" fill="#5b6b62" font-size="13">Page 1 sur 1</text>
+    </g>
+    <g transform="translate(990 130)">
+      <rect width="390" height="720" rx="18" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <rect width="390" height="62" rx="18" fill="#174f3b"/>
+      <rect y="44" width="390" height="18" fill="#174f3b"/>
+      <text x="24" y="40" fill="#fff" font-size="20" font-weight="700">E-sakafo</text>
+      <text x="25" y="106" fill="#174f3b" font-size="14" font-weight="600">← Retour à la liste</text>
+      <text x="25" y="148" fill="#a34a16" font-size="13" font-weight="700">FICHE CLIENT #12</text>
+      <text x="25" y="187" fill="#20342b" font-size="27" font-weight="700">Rakoto Jean</text>
+      <rect x="209" y="205" width="78" height="42" rx="6" fill="#fff" stroke="#d7e1d8"/>
+      <text x="226" y="232" fill="#174f3b" font-size="13" font-weight="700">Modifier</text>
+      <rect x="295" y="205" width="72" height="42" rx="6" fill="#fff0ef" stroke="#efc3bf"/>
+      <text x="312" y="232" fill="#9c2f25" font-size="13" font-weight="700">Archiver</text>
+      <rect x="20" y="273" width="350" height="345" rx="12" fill="#fff" stroke="#d7e1d8" stroke-width="2"/>
+      <text x="42" y="317" fill="#5b6b62" font-size="13" font-weight="700">TÉLÉPHONE</text>
+      <text x="42" y="343" fill="#20342b" font-size="16">034 12 345 67</text>
+      <text x="42" y="391" fill="#5b6b62" font-size="13" font-weight="700">ADRESSE</text>
+      <text x="42" y="417" fill="#20342b" font-size="16">Analakely</text>
+      <text x="42" y="465" fill="#5b6b62" font-size="13" font-weight="700">NOTES</text>
+      <text x="42" y="491" fill="#20342b" font-size="15">Habitué du midi, préfère peu</text>
+      <text x="42" y="514" fill="#20342b" font-size="15">pimenté</text>
+      <text x="42" y="562" fill="#5b6b62" font-size="13" font-weight="700">FICHE CRÉÉE LE</text>
+      <text x="42" y="588" fill="#20342b" font-size="15">14 décembre 2026</text>
+      <rect x="30" y="644" width="330" height="50" rx="8" fill="#fff1e8"/>
+      <text x="47" y="675" fill="#7c390f" font-size="13">Confirmation avant archivage</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ client.nom }} · Clients · E-sakafo{% endblock %}
+
+{% block body %}
+<p class="breadcrumb"><a href="{{ base_url }}clients">← Retour à la liste</a></p>
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Fiche client #{{ client.id }}</p>
+        <h1>{{ client.nom }}</h1>
+    </div>
+    <div class="action-row">
+        <a class="button button-secondary" href="{{ base_url }}clients/{{ client.id }}/modifier">Modifier</a>
+        {% if auth_user.role in ['gestionnaire', 'administrateur'] %}
+            <form action="{{ base_url }}clients/{{ client.id }}/supprimer" method="post"
+                  data-loading data-confirm-message="Archiver cette fiche client ? Elle restera conservée dans la base.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="button button-danger" type="submit" data-loading-label="Archivage…">Archiver</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+<section class="panel detail-panel">
+    <dl class="detail-grid">
+        <div><dt>Téléphone</dt><dd>{{ client.telephone ?: 'Non renseigné' }}</dd></div>
+        <div><dt>Adresse</dt><dd>{{ client.adresse ?: 'Non renseignée' }}</dd></div>
+        <div class="detail-wide"><dt>Notes</dt><dd>{{ client.notes ?: 'Aucune note' }}</dd></div>
+        <div><dt>Fiche créée le</dt><dd>{{ client.cree_le }}</dd></div>
+    </dl>
+</section>
+{% endblock %}

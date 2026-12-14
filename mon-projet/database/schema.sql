@@ -1,9 +1,22 @@
 PRAGMA foreign_keys = ON;
 
+-- Les inscriptions publiques créent uniquement des comptes utilisateur.
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL CHECK (length(nom) BETWEEN 2 AND 100),
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'utilisateur'
+        CHECK (role IN ('utilisateur', 'gestionnaire', 'administrateur')),
+    failed_attempts INTEGER NOT NULL DEFAULT 0 CHECK (failed_attempts >= 0),
+    locked_until TEXT,
+    cree_le TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+
 -- Table des clients (utilisée dès l'étape 6)
 CREATE TABLE IF NOT EXISTS clients (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nom TEXT NOT NULL,
+    nom TEXT NOT NULL CHECK (length(nom) BETWEEN 2 AND 120),
     telephone TEXT UNIQUE,
     adresse TEXT,
     notes TEXT,
@@ -44,5 +57,6 @@ CREATE TABLE IF NOT EXISTS lignes_commande (
 );
 
 CREATE INDEX IF NOT EXISTS idx_clients_nom ON clients(nom);
+CREATE INDEX IF NOT EXISTS idx_clients_actif_nom ON clients(actif, nom);
 CREATE INDEX IF NOT EXISTS idx_commandes_client_id ON commandes(client_id);
 CREATE INDEX IF NOT EXISTS idx_commandes_statut ON commandes(statut);

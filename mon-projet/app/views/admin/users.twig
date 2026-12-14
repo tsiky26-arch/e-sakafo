@@ -1,0 +1,50 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Gestion des comptes · E-sakafo{% endblock %}
+
+{% block body %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Administration</p>
+        <h1>Comptes et rôles</h1>
+        <p class="muted">Les rôles sont contrôlés par le serveur pour chaque action.</p>
+    </div>
+</section>
+<section class="panel">
+    {% if users is empty %}
+        <div class="empty-state"><h2>Aucun compte</h2><p>Les comptes inscrits apparaîtront ici.</p></div>
+    {% else %}
+        <div class="table-wrap">
+            <table>
+                <caption class="sr-only">Comptes utilisateurs et rôles</caption>
+                <thead><tr><th scope="col">Nom</th><th scope="col">E-mail</th><th scope="col">Rôle et action</th></tr></thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <th scope="row">{{ user.nom }}</th>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% if user.id == auth_user.id %}
+                                    <span class="role-badge">{{ roles[user.role] }}</span>
+                                    <span class="field-help">Votre compte</span>
+                                {% else %}
+                                    <form class="inline-form" action="{{ base_url }}admin/utilisateurs/{{ user.id }}/role" method="post" data-loading>
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <label class="sr-only" for="role-{{ user.id }}">Rôle de {{ user.nom }}</label>
+                                        <select id="role-{{ user.id }}" name="role">
+                                            {% for role, label in roles %}
+                                                <option value="{{ role }}" {{ user.role == role ? 'selected' : '' }}>{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button class="button button-secondary button-small" type="submit" data-loading-label="Mise à jour…">Enregistrer</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

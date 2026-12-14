@@ -1,0 +1,35 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Connexion · E-sakafo{% endblock %}
+
+{% block body %}
+<section class="auth-layout">
+    <div class="auth-intro">
+        <p class="eyebrow">Bienvenue à la gargote</p>
+        <h1>Une gestion simple, un service plus fluide.</h1>
+        <p>Connectez-vous pour retrouver les fiches clients et les informations utiles au comptoir.</p>
+    </div>
+    <div class="panel auth-panel">
+        <h2>Connexion</h2>
+        <p class="muted">Utilisez votre adresse e-mail et votre mot de passe.</p>
+        {% if errors %}
+            <div class="notice notice-error" role="alert">
+                <ul class="error-list">
+                    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        <form action="{{ base_url }}connexion" method="post" data-loading>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254"
+                   value="{{ form.email }}" autofocus>
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary button-wide" type="submit"
+                    data-loading-label="Connexion en cours…">Se connecter</button>
+        </form>
+        <p class="form-footnote">Pas encore de compte ? <a href="{{ base_url }}inscription">Créer un compte</a></p>
+    </div>
+</section>
+{% endblock %}

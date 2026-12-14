@@ -11,31 +11,18 @@ use PHPUnit\Framework\TestCase;
 
 class HomeControllerTest extends TestCase
 {
-    public function testIndexRendersWelcomeViaEngine(): void
+    public function testIndexRedirectsToClientList(): void
     {
-        // render() is a mapped Engine method (via __call), not a real method
         $app = $this->getMockBuilder(Engine::class)
             ->disableOriginalConstructor()
-            ->addMethods(['render'])
+            ->addMethods(['redirect'])
             ->getMock();
 
         $app->expects($this->once())
-            ->method('render')
-            ->with(
-                'welcome',
-                $this->callback(static function (array $data): bool {
-                    return isset($data['message'], $data['env'], $data['debug'])
-                        && $data['env'] === 'testing'
-                        && $data['debug'] === true;
-                })
-            );
+            ->method('redirect')
+            ->with('/clients');
 
-        $config = new Config([
-            'app' => [
-                'env' => 'testing',
-                'debug' => true,
-            ],
-        ]);
+        $config = new Config(['app' => ['base_url' => '/']]);
 
         $controller = new HomeController($app, $config);
         $controller->index();

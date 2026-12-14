@@ -1,74 +1,68 @@
-# Flight PHP Skeleton
+# E-sakafo
 
-Official starter for [Flight PHP](https://docs.flightphp.com) — a fast, simple, extensible micro-framework.
+Application web de gestion pour une gargote, construite avec [FlightPHP](https://docs.flightphp.com), PHP et SQLite.
 
-This repository is what you get from:
+## Pré-requis et démarrage
+
+- PHP 8.2+ recommandé
+- Composer
+- Extensions PHP `pdo_sqlite` et `json`
+
+Depuis `e-sakafo/mon-projet` :
 
 ```bash
-composer create-project flightphp/skeleton cool-project-name
+composer install
+if [ ! -f app/config/config.php ]; then cp app/config/config_sample.php app/config/config.php; fi
+php runway migrate
+composer start
 ```
 
-It is built so **you can write every line yourself**, following one clear application pattern, and so **AI coding tools succeed** when you choose to use them. Same codebase either way.
+Ouvrir `http://localhost:8000/inscription`, créer un compte puis se connecter. Les migrations créent les tables nécessaires et quelques clients de démonstration. Pour ajouter les plats et commandes de démonstration, exécuter une fois `sqlite3 database.sqlite < database/seed.sql`.
+
+### Créer le premier administrateur
+
+L’inscription publique ne permet pas de choisir un rôle privilégié. Après avoir créé un compte, une personne de confiance peut lui attribuer le premier rôle administrateur depuis le répertoire du projet :
+
+```bash
+php -r '$db = new PDO("sqlite:database.sqlite"); $email = strtolower(trim(readline("E-mail du compte inscrit à promouvoir : "))); $stmt = $db->prepare("UPDATE users SET role = ? WHERE email = ?"); $stmt->execute(["administrateur", $email]); if ($stmt->rowCount() !== 1) { fwrite(STDERR, "Aucun compte modifié.\n"); exit(1); } echo "Administrateur configuré.\n";'
+```
+
+Le compte promu pourra ensuite attribuer les rôles Utilisateur, Gestionnaire ou Administrateur depuis **Comptes**. Ne pas exposer l’accès au terminal ou à la base de production.
+
+## Périmètre livré
+
+- Inscription, connexion et déconnexion avec session régénérée ; mots de passe hachés et limitation temporaire des tentatives de connexion.
+- Autorisation vérifiée côté serveur : l’Utilisateur gère les fiches, le Gestionnaire peut aussi les archiver, l’Administrateur gère les rôles. Le Visiteur accède uniquement à l’inscription et à la connexion.
+- Liste paginée côté serveur, détail avec page 404, validation serveur, messages d’état et archivage logique des clients.
+- Jeton CSRF sur les formulaires qui modifient les données ; formulaire avec conservation de la saisie après erreur.
+- Maquettes dans [`docs/maquettes/maquette-esakafo.svg`](docs/maquettes/maquette-esakafo.svg), modèle de données dans [`docs/modele-donnees.svg`](docs/modele-donnees.svg), recherches et limites dans [`docs/note-recherche.md`](docs/note-recherche.md).
+
+Les produits, commandes, filtres, tableau de bord, profil et réinitialisation de mot de passe restent à réaliser dans les niveaux suivants.
+
+## Vérifications
+
+```bash
+composer test
+composer analyse
+```
 
 ---
 
-## Who this is for
+## Base technique FlightPHP
+
+Le projet utilise le squelette FlightPHP pour le démarrage, l’injection de dépendances, Twig, les sessions et Runway. Les règles de sécurité et de contribution figurent dans [`AGENTS.md`](AGENTS.md) et [`SECURITY.md`](SECURITY.md).
+
+### Quick start du squelette d’origine
+
+Les sections suivantes décrivent les conventions FlightPHP conservées dans le dépôt ; pour lancer E-sakafo, suivre les commandes de démarrage ci-dessus.
+
+### Who this is for
 
 | You… | Start here |
 |------|------------|
-| Want to code the app yourself | [Quick start](#quick-start) → [How you work day to day](#how-you-work-day-to-day) → [Flight docs ↔ this skeleton](#flight-docs--this-skeleton) |
-| Use any AI coding agent | Same as above, then [AI-assisted development](#ai-assisted-development), root **`AGENTS.md`**, and **`SECURITY.md`** |
+| Want to code the app yourself | [How you work day to day](#how-you-work-day-to-day) → [Flight docs ↔ this skeleton](#flight-docs--this-skeleton) |
+| Use any AI coding agent | Same as above, then root **`AGENTS.md`** and **`SECURITY.md`** |
 | Are comparing to older Flight demos | [Flight docs ↔ this skeleton](#flight-docs--this-skeleton) |
-
-Flight’s **framework APIs** live in the docs and in `vendor/flightphp/core`. This skeleton’s job is a **default application layout** (folders, DI, config, views, models) so you are not inventing structure on day one.
-
----
-
-## Requirements
-
-- PHP 8.1+ recommended (app code stays careful about syntax; some deps such as Runway 1.x need 8.2+)
-- Composer
-- `ext-json`, `ext-pdo` (`pdo_sqlite` for the default database)
-
----
-
-## Create a project
-
-```bash
-composer create-project flightphp/skeleton cool-project-name
-cd cool-project-name
-```
-
-That step copies `config_sample.php` → `config.php`, `.env.example` → `.env` (when present), creates cache/log dirs, and writes `.runway-config.json` if needed.
-
----
-
-## Quick start
-
-```bash
-# Optional: edit .env or app/config/config.php
-composer start
-# → http://localhost:8000
-
-# Sample data (posts table + ActiveRecord example)
-php runway migrate
-# → http://localhost:8000/posts
-# → http://localhost:8000/api/posts
-```
-
-### Docker
-
-```bash
-docker compose up -d
-# → http://localhost:8080
-```
-
-### Vagrant
-
-```bash
-vagrant up
-# → http://localhost:8000
-```
 
 ---
 
@@ -79,19 +73,21 @@ project-root/
 ├── README.md             # You are here (humans first)
 ├── AGENTS.md             # Root AI instructions (source of truth)
 ├── SECURITY.md           # Security policy (secrets, headers, reporting)
-├── .env.example          # Documented env overlays (secrets / deploy)
 ├── public/index.php      # Web entry only
 ├── app/
-│   ├── config/           # bootstrap, routes, services + AGENTS.md
+│   ├── config/           # bootstrap, routes, services + config_sample.php
 │   ├── Utils/            # Config, Env, DatabaseFactory + AGENTS.md
 │   ├── Controller/       # App\Controller\* + AGENTS.md
 │   ├── Middleware/       # App\Middleware\* + AGENTS.md
 │   ├── Model/            # App\Model\* + AGENTS.md
+│   ├── Repository/       # Requêtes de lecture/écriture des entités métier
 │   ├── commands/         # Runway CLI + AGENTS.md
 │   ├── views/            # Twig + AGENTS.md
 │   ├── cache/
 │   └── log/
 ├── migrations/           # SQL + AGENTS.md
+├── database/             # schema.sql et seed.sql SQLite
+├── docs/                 # Maquettes, modèle et note de recherche
 └── tests/                # PHPUnit + AGENTS.md
 ```
 

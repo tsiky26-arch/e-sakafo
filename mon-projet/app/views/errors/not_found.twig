@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Page introuvable · E-sakafo{% endblock %}
+
+{% block body %}
+<section class="panel empty-state">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Cette fiche n’existe pas</h1>
+    <p>Elle a peut-être été archivée ou l’adresse est incorrecte.</p>
+    <a class="button button-primary" href="{{ base_url }}clients">Retour à la liste des clients</a>
+</section>
+{% endblock %}
